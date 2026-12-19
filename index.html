@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Surprise 💜</title>
+
+<!-- CUSTOM FAVICON -->
+<link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23321044'/%3E%3Ctext x='50' y='72' font-size='65' text-anchor='middle'%3E%F0%9F%92%9C%3C/text%3E%3C/svg%3E">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #180821, #321044, #641B3D);
+    color: white;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 35px 20px;
+}
+
+section.active {
+    display: flex;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 60px);
+    color: #E7B5DF;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #E7B5DF;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #EAD9E9;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+button {
+    background: linear-gradient(135deg, #76234F, #8D4A9D);
+    color: white;
+    border: 1px solid #E7B5DF;
+    padding: 14px 27px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 12px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #C47ACB;
+}
+
+.small {
+    font-size: 14px;
+    color: #C9A5C9;
+    margin-top: 20px;
+}
+
+/* OPENING */
+
+#count {
+    font-size: 90px;
+    color: #E7B5DF;
+    margin: 25px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    font-size: 110px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.envelope:hover {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 600px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border: 3px solid #A45B91;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+/* FINAL SCREEN */
+
+.big-heart {
+    font-size: 75px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+/* FLOATING DECORATIONS */
+
+.floating {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    z-index: 10;
+    animation: fall 6s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.music {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 20;
+    background: #321044;
+    border: 1px solid #E7B5DF;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+@media(max-width: 450px) {
+    .gallery img {
+        height: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="Ratchet Happy Birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicButton" onclick="toggleMusic()">
+    🎵
+</button>
+
+<!-- SCREEN 1: INTRO -->
+
+<section id="screen1" class="active">
+
+    <div style="font-size:45px">✨ 💜 ✨</div>
+
+    <h1>Something Special...</h1>
+
+    <p>
+        A little surprise has been prepared.
+        Are you ready to discover it?
+    </p>
+
+    <button onclick="startCountdown()">
+        Let's go! 💌
+    </button>
+
+    <p class="small">A little magic awaits...</p>
+
+</section>
+
+
+<!-- SCREEN 2: COUNTDOWN -->
+
+<section id="screen2">
+
+    <h1>Get Ready!</h1>
+
+    <div id="count">3</div>
+
+    <p>Something beautiful is waiting for you...</p>
+
+</section>
+
+
+<!-- SCREEN 3: ENVELOPE -->
+
+<section id="screen3">
+
+    <h1>A Letter For You 💌</h1>
+
+    <p>Someone has something to tell you...</p>
+
+    <div class="envelope" onclick="openLetter()">
+        💌
+    </div>
+
+    <p class="small">Tap the envelope to open it</p>
+
+    <div id="letter" style="display:none; margin-top:25px;">
+
+        <h2>Happy Birthday Abbie!!! 💜</h2>
+
+        <p>
+            Today is your special day.
+
+            <br><br>
+
+            May this new chapter bring you happiness,
+            laughter, wonderful memories and beautiful
+            opportunities.
+
+            <br><br>
+
+            You deserve all the good things life has
+            to offer.
+
+            <br><br>
+
+            Here's to a happy birthday! 🍷
+        </p>
+        <br><br>
+
+        <p><u>Numbers 6:24-26</u></p>
+        <p><i>May the Lord bless you and keep you;</i></p>
+        <p><i>May he make his face shine upon you and be gracious to you;</i></p>
+        <p><i>May he turn his face toward you and give you peace.</i></p>
+
+        <button onclick="showScreen('screen4')">
+            Continue to your memories →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCREEN 4: GALLERY -->
+
+<section id="screen4">
+
+    <h1>Little Memories 📸</h1>
+
+    <p>
+        Every picture tells a story.
+        Here are a few moments worth remembering.
+    </p>
+
+    <div class="gallery">
+
+        <img src="1.jpg" alt="Abbie'spic1.jpg">
+
+        <img src="2.jpg" alt="Abbie's pic 2.jpg">
+
+        <img src="3.jpg" alt="Abbie's pic 3.jpg">
+
+        <img src="4.jpg" alt="Abbie's pic 4.jpg">
+
+    </div>
+
+    <button onclick="showScreen('screen5')">
+        One Last Surprise 👀
+    </button>
+
+</section>
+
+
+<!-- SCREEN 5: FINAL SURPRISE -->
+
+<section id="screen5">
+
+    <div class="big-heart">💜</div>
+
+    <h1>YOU THOUGHT THAT WAS IT?</h1>
+
+    <h2> SURPRISE! 🎉</h2>
+
+    <p>
+        Here's to more adventures, more laughter,
+        more achievements and more unforgettable
+        moments.
+
+        <br><br>
+
+        Never stop dreaming. Never stop growing.
+        Your story is only getting started.
+
+        <br><br>
+
+        HAPPY BIRTHDAY!!! 🎂
+    </p>
+
+    <div style="font-size:40px; margin:25px;">
+        💐 ✨ 🎀 🍷
+    </div>
+
+    <button onclick="showScreen('screen1')">
+        Relive the surprise ↻
+    </button>
+
+    <p class="small">Made with a bit of code and love 💜</p>
+    <p>Once again, Happy Birthday Abbie!!! 🎂</p>
+
+</section>
+
+
+<script>
+
+// SCREEN NAVIGATION
+
+function showScreen(screenId) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+    window.scrollTo(0, 0);
+
+    if (screenId === "screen5") {
+        celebrate();
+    }
+}
+
+
+// COUNTDOWN
+
+function startCountdown() {
+
+    music.play().then(() => {
+        console.log("Drake is playing 🎵");
+    }).catch(error => {
+        console.log("Music error:", error);
+    });
+
+    showScreen("screen2");
+
+    let number = 3;
+    let counter = document.getElementById("count");
+
+    counter.innerText = number;
+
+    let timer = setInterval(() => {
+
+        number--;
+
+        if (number > 0) {
+            counter.innerText = number;
+        } else {
+            clearInterval(timer);
+            counter.innerText = "🎉";
+
+            setTimeout(() => {
+                showScreen("screen3");
+            }, 1000);
+        }
+
+    }, 1000);
+}
+
+// OPEN LETTER
+
+function openLetter() {
+
+    document.getElementById("letter").style.display = "block";
+
+    document.querySelector(".envelope").innerText = "💜";
+
+    document.querySelector(".envelope").style.transform =
+        "scale(1.2)";
+
+    launchConfetti();
+}
+
+
+// CONFETTI
+
+function launchConfetti() {
+
+    const symbols = ["💜", "✨", "🌸", "♥", "🎀"];
+
+    for (let i = 0; i < 50; i++) {
+
+        let item = document.createElement("div");
+
+        item.className = "floating";
+
+        item.innerText =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        item.style.left = Math.random() * 100 + "vw";
+
+        item.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        item.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 7000);
+
+    }
+}
+
+
+// FINAL CELEBRATION
+
+function celebrate() {
+
+    launchConfetti();
+
+    setTimeout(launchConfetti, 1500);
+
+}
+
+
+// MUSIC CONTROLS
+
+const music = document.getElementById("music");
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play();
+
+        document.getElementById("musicButton").innerText = "⏸";
+
+    } else {
+
+        music.pause();
+
+        document.getElementById("musicButton").innerText = "🎵";
+
+    }
+
+}
+
+// SHOW MUSIC BUTTON AFTER FIRST INTERACTION
+// PLAY MUSIC ON FIRST INTERACTION
+
+document.querySelector("#screen1 button").addEventListener(
+    "click", () => {
+        document.getElementById("musicButton").style.display = "flex";
+        playMusicOnInteraction();
+    }
+);
+
+</script>
+
+</body>
+</html>
